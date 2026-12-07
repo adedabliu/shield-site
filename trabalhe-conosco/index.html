@@ -195,7 +195,7 @@ textarea{min-height:110px;resize:vertical}
 <section class="band apply" id="candidatura">
  <div class="wrap">
   <h2>Candidate-se em dois minutos</h2>
-  <p class="lead">Preencha e envie. Respondemos a quem tiver o perfil para a próxima etapa: uma conversa de 30 minutos.</p>
+  <p class="lead">Preencha e envie. Sua candidatura chega no nosso e-mail: avaliamos e entramos em contato com quem tiver o perfil para a próxima etapa, uma conversa de 30 minutos.</p>
   <form class="form" id="fm" novalidate>
    <div class="f"><label for="nome">Nome completo</label><input id="nome" autocomplete="name" required></div>
    <div class="two">
@@ -211,10 +211,10 @@ textarea{min-height:110px;resize:vertical}
    <div class="f"><label for="li">LinkedIn <span class="opt">(opcional)</span></label><input id="li" type="url" placeholder="linkedin.com/in/seu-perfil"></div>
    <label class="ck"><input type="checkbox" id="ok"><span>Autorizo a Shield a usar estes dados só para este processo seletivo. Se eu não for selecionado(a), eles são apagados ao fim do processo.</span></label>
    <p class="err" id="er" role="alert"></p>
-   <button class="btn" id="go" type="submit">Enviar candidatura</button>
-   <p class="small">Seus dados vão só para o time da Shield que conduz este processo.</p>
+   <button class="btn" id="go" type="submit">Enviar candidatura por e-mail</button>
+   <p class="small">Avaliamos sua candidatura por e-mail e entramos em contato.</p>
   </form>
-  <div class="form ok" id="done" hidden tabindex="-1"><h3>Candidatura recebida</h3><p>Obrigado, <span id="dn"></span>. Se o seu perfil seguir para a próxima etapa, a gente chama você no WhatsApp ou por e-mail.</p></div>
+  <div class="form ok" id="done" hidden tabindex="-1"><h3>Candidatura recebida</h3><p>Obrigado, <span id="dn"></span>. Vamos avaliar sua candidatura e entrar em contato.</p></div>
  </div>
 </section>
 
@@ -258,7 +258,7 @@ $('fm').addEventListener('submit',async e=>{
  const go=$('go');go.disabled=true;go.textContent='Enviando…';
  let ok=false;
  try{const r=await fetch(SB_URL,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});ok=r.ok;}catch(_){}
- go.disabled=false;go.textContent='Enviar candidatura';
+ go.disabled=false;go.textContent='Enviar candidatura por e-mail';
  if(!ok){$('er').textContent='Não conseguimos enviar agora. Tente de novo em instantes.';return;}
  $('dn').textContent=d.nome.split(' ')[0];
  $('fm').hidden=true;const dn=$('done');dn.hidden=false;dn.focus();
