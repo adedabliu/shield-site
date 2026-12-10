@@ -9,7 +9,7 @@ h1{{font-size:58px;line-height:1.05;letter-spacing:-2px;margin:0;font-weight:800
 svg{{position:absolute;right:-110px;top:60px;opacity:.9}}</style><body>
 <svg width="400" height="490" viewBox="0 0 540 450"><path d="M262 22 L448 82 L448 232 C448 332 368 398 262 428 C156 398 76 332 76 232 L76 82 Z" fill="none" stroke="#16365F" stroke-width="26"/><path d="M128 300 C165 318 192 350 214 386 C282 262 372 150 512 52" fill="none" stroke="#1951E1" stroke-width="32" stroke-linecap="round"/></svg>
 <img src="data:image/webp;base64,{f("logo-claro.webp")}" style="width:300px">
-<div><div class="m">EMPRÉSTIMO COM GARANTIA DE IMÓVEL · CONSÓRCIO</div><h1 style="margin-top:22px">O banco oferece o que tem na prateleira. A Shield monta o crédito que o seu plano pede.</h1></div></body></html>'''
+<div><div class="m">EMPRÉSTIMO COM GARANTIA DE IMÓVEL · CONSÓRCIO</div><h1 style="margin-top:22px">A Shield monta o crédito que o seu plano pede.</h1></div></body></html>'''
 async def main():
     async with async_playwright() as p:
         b=await p.chromium.launch(); pg=await b.new_page(viewport={'width':1200,'height':630})
